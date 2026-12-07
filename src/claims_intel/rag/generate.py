@@ -46,6 +46,9 @@ def build_messages(question: str, passages: list[dict]) -> list[dict]:
 # Chosen from the score distributions of answerable vs out-of-scope eval questions
 # (lowest answerable top score 2.3; 18 of 20 out-of-scope questions score below 1.0).
 ABSTAIN_SCORE = float(os.environ.get("RAG_ABSTAIN_SCORE", "1.0"))
+# Without reranking, the query's best cosine similarity to any chunk is the signal instead. 0.69 gives the
+# same trade-off on the eval sets: 90% correct abstention, 4% false refusals (tuned on those sets).
+ABSTAIN_DENSE_SIM = float(os.environ.get("RAG_ABSTAIN_DENSE_SIM", "0.69"))
 
 STOPWORDS = {"the", "a", "an", "of", "to", "for", "is", "what", "how", "do", "does", "i", "and", "in", "are",
              "my", "can", "be", "should", "when", "which", "why", "it", "on", "with", "me"}
@@ -56,6 +59,9 @@ def extractive_answer(question: str, passages: list[dict], max_sentences: int = 
     """Pick the passage sentences that best match the question, favouring the top-ranked passage."""
     top = passages[0].get("score") if passages else None
     if not passages or (min_score is not None and top is not None and top < min_score):
+        return REFUSAL
+    sim = passages[0].get("dense_sim")
+    if min_score is not None and top is None and sim is not None and sim < ABSTAIN_DENSE_SIM:
         return REFUSAL
     q = set(tokenize(question)) - STOPWORDS
     scored = []

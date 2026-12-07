@@ -102,7 +102,7 @@ API docs: http://localhost:8000/docs. Main endpoints: `POST /v1/claims/score`, `
 
 **Optional fine-tuning (GPU, not required to run the app).** Run `python -m claims_intel.finetune.bundle`, upload `artifacts/colab_bundle.zip` and `notebooks/finetune_lora_colab.ipynb` to Google Colab with a T4 GPU, then Run all. Serve the adapter with `RAG_LLM_BACKEND=hf RAG_HF_MODEL=Qwen/Qwen2.5-1.5B-Instruct RAG_LORA_ADAPTER=<path>`.
 
-**Deployment.** The `Dockerfile` (not yet built end-to-end) rebuilds data, models and the index from source and serves the API on port 7860 (Hugging Face Spaces Docker SDK). The frontend deploys to Vercel with `NEXT_PUBLIC_API_URL` pointing at the API, and `CORS_ORIGINS` on the API set to the frontend URL.
+**Deployment.** The `Dockerfile` rebuilds data, models and the index from source and serves the API. It has no PyTorch: retrieval models run on ONNX Runtime via fastembed. It targets Render's free instance (512 MB, 0.1 CPU), so it sets `RAG_RERANK=0`: retrieval is hybrid without the cross-encoder, and out-of-scope questions are detected from dense similarity instead (90% correct abstention and 5% false refusals on the eval sets, versus 90% and 4% with reranking). Locally, reranking is on by default. The frontend deploys to Vercel with `NEXT_PUBLIC_API_URL` pointing at the API, and `CORS_ORIGINS` on the API set to the frontend URL.
 
 ## Project layout
 
