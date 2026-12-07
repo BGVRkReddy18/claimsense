@@ -13,8 +13,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 WORKDIR /app
 COPY pyproject.toml ./
 COPY src ./src
+# Editable install keeps data/ and artifacts/ under /app (paths resolve from the source tree).
 RUN pip install torch --index-url https://download.pytorch.org/whl/cpu \
-    && pip install ".[serve,rag,llm]"
+    && pip install -e ".[serve,rag,llm]"
 
 RUN python -m claims_intel.data.generate \
     && python -m claims_intel.data.pipeline \
