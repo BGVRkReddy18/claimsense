@@ -111,7 +111,7 @@ function Assistant() {
     <div className="flex min-h-[calc(100vh-11rem)] flex-col">
       <PageHeader
         title="Billing assistant"
-        description="Answers come only from the knowledge base (CMS Medicare manuals, payer policies, denial codes) and every claim is cited. Retrieval: BM25 + vector search, fused and reranked."
+        description="Answers come only from the knowledge base (CMS Medicare manuals, payer policies, denial codes) and every claim is cited. Retrieval: BM25 + vector search, fused by rank."
       />
 
       <div className="flex-1 space-y-6">
@@ -158,7 +158,7 @@ function Assistant() {
                   <p className="typing flex gap-1 text-ink-3" aria-label="Searching the knowledge base">
                     <span>●</span><span>●</span><span>●</span>
                   </p>
-                  <p className="text-xs text-ink-3">Searching 1,577 passages and reranking the best matches…</p>
+                  <p className="text-xs text-ink-3">Searching 1,577 passages for the best matches…</p>
                 </div>
               )}
             </Card>

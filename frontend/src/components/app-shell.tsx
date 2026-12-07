@@ -86,7 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 md:px-8 md:py-8">{children}</main>
         <footer className="flex items-center justify-between border-t border-line px-8 py-4 text-xs text-ink-3">
           <span>Demo project · not for clinical or billing decisions</span>
-          <a href="https://github.com" className="inline-flex items-center gap-1 hover:text-ink" target="_blank" rel="noreferrer">
+          <a href="https://github.com/BGVRkReddy18/claimsense" className="inline-flex items-center gap-1 hover:text-ink" target="_blank" rel="noreferrer">
             <Code className="size-3.5" aria-hidden /> Source
           </a>
         </footer>

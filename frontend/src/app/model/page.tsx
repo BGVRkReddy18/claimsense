@@ -187,6 +187,11 @@ export default function ModelPage() {
                     <tr key={g.label} className="border-t border-line">
                       <td className="py-2 text-ink">
                         {g.backend === "extractive" ? "Extractive (no LLM)" : `${g.base.split("/").pop()}${g.adapter ? " + LoRA" : ""}`}
+                        {g.retrieval_mode && (
+                          <span className="ml-1.5 text-xs text-ink-3">
+                            {g.retrieval_mode === "hybrid_rerank" ? "· with reranker" : "· hybrid search (live server)"}
+                          </span>
+                        )}
                       </td>
                       <td className="py-2 text-right">{pct(g.cites_relevant, 0)}</td>
                       <td className="py-2 text-right">{pct(g.citation_precision, 0)}</td>
@@ -196,7 +201,10 @@ export default function ModelPage() {
                 </tbody>
               </table>
               {!evals.generation.some((g) => g.adapter) && (
-                <p className="mt-3 text-xs text-ink-3">Base vs LoRA fine-tuned results appear here after the GPU fine-tuning run.</p>
+                <p className="mt-3 text-xs text-ink-3">
+                  Extractive answers copy sentences from the sources, so they cannot invent rules. The live server skips the
+                  reranker to fit its free 512 MB instance.
+                </p>
               )}
             </div>
           ) : (

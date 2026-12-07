@@ -25,6 +25,12 @@ RUN python -m claims_intel.data.generate \
     && python -m claims_intel.rag.build \
     && python -c "from claims_intel.rag.retrieve import Retriever; Retriever().search('warm up', mode='hybrid')"
 
+# Evaluation results for the Models page: retrieval in every mode, and cited answers both with the
+# reranker and without it (the mode this server runs in).
+RUN python -m claims_intel.rag.evaluate \
+    && python -m claims_intel.finetune.evaluate_llm --backend extractive --label extractive \
+    && RAG_RERANK=0 python -m claims_intel.finetune.evaluate_llm --backend extractive --label extractive_norerank
+
 # Run as an unprivileged user.
 RUN useradd -m -u 1000 app && chown -R app /app
 USER app

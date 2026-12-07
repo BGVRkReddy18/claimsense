@@ -100,6 +100,7 @@ export type GenerationEval = {
   backend: string;
   base: string;
   adapter: string | null;
+  retrieval_mode?: string;
   citation_rate: number;
   cites_relevant: number;
   citation_precision: number;

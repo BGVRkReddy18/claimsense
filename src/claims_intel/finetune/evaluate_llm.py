@@ -52,7 +52,7 @@ def score(answerable: list[dict], unanswerable: list[dict], k: int) -> dict:
 
 
 def run(args) -> None:
-    from claims_intel.rag.retrieve import Retriever
+    from claims_intel.rag.retrieve import DEFAULT_MODE, Retriever
 
     answerable_q = load_questions()
     unanswerable_q = [json.loads(line) for line in UNANSWERABLE_PATH.open(encoding="utf-8")]
@@ -95,7 +95,7 @@ def run(args) -> None:
 
     report = score([r for r in records if r["answerable"]], [r for r in records if not r["answerable"]], args.k)
     report.update(label=args.label, backend=args.backend, base=args.base, adapter=args.adapter,
-                  seconds_per_question=round(seconds_per_question, 2))
+                  retrieval_mode=DEFAULT_MODE, seconds_per_question=round(seconds_per_question, 2))
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = ARTIFACTS_DIR / f"llm_eval_{args.label}.json"
     out_path.write_text(json.dumps({"metrics": report, "records": records}, indent=2))
