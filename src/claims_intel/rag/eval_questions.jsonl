@@ -1,0 +1,48 @@
+{"question": "How long does a provider have to file a Medicare Part B claim after the date of service?", "relevant": ["clm104c01:70"]}
+{"question": "Are there exceptions that allow filing a Medicare claim after the one-year deadline?", "relevant": ["clm104c01:70.7"]}
+{"question": "What happens to a claim that is received after the filing deadline?", "relevant": ["clm104c01:70.4", "clm104c01:70.6", "denial_codes:CO-29"]}
+{"question": "What counts as an exact duplicate claim?", "relevant": ["clm104c01:120.2", "denial_codes:CO-18"]}
+{"question": "How are suspected duplicate claims handled by the contractor?", "relevant": ["clm104c01:120.3"]}
+{"question": "What is denial code CO-29?", "relevant": ["denial_codes:CO-29", "clm104c01:70"]}
+{"question": "What does CARC CO-197 mean and how do I fix it?", "relevant": ["denial_codes:CO-197"]}
+{"question": "Claim denied with CO-16 for missing information, what should I do?", "relevant": ["denial_codes:CO-16", "clm104c01:80.3", "clm104c01:70.2.3"]}
+{"question": "How does the contractor handle incomplete or invalid claims?", "relevant": ["clm104c01:80.3", "clm104c01:70.2.3"]}
+{"question": "What are claim adjustment reason codes on a remittance advice?", "relevant": ["clm104c22:60"]}
+{"question": "What are remittance advice remark codes used for?", "relevant": ["clm104c22:60.3"]}
+{"question": "What is the 835 electronic remittance advice?", "relevant": ["clm104c22:40"]}
+{"question": "How do I appeal a denied Medicare claim, what is the first level of appeal?", "relevant": ["clm104c29:310"]}
+{"question": "What is the deadline to request a redetermination?", "relevant": ["clm104c29:310.2"]}
+{"question": "How do I file a request for redetermination?", "relevant": ["clm104c29:310.1"]}
+{"question": "What is the second level of appeal after a redetermination?", "relevant": ["clm104c29:320"]}
+{"question": "How long do I have to request a reconsideration by the QIC?", "relevant": ["clm104c29:320.2"]}
+{"question": "Can the time limit for filing an appeal be extended for good cause?", "relevant": ["clm104c29:240"]}
+{"question": "When should the KX modifier be used on therapy claims?", "relevant": ["clm104c05:10.3.3"]}
+{"question": "What exceptions exist to the therapy cap?", "relevant": ["clm104c05:10.3.1", "clm104c05:10.3.2"]}
+{"question": "How are 15-minute timed therapy codes converted into billable units?", "relevant": ["clm104c05:20.2", "clm104c05:20.3"]}
+{"question": "Which discipline modifiers like GP, GO and GN are required on outpatient therapy claims?", "relevant": ["clm104c05:20.1"]}
+{"question": "What services are included in the global surgical package?", "relevant": ["clm104c12:40.1"]}
+{"question": "What are the billing requirements for global surgery?", "relevant": ["clm104c12:40.2"]}
+{"question": "Can a problem-oriented office visit be billed on the same day as a preventive exam?", "relevant": ["clm104c12:30.6.2"]}
+{"question": "How do I select the level of an evaluation and management visit?", "relevant": ["clm104c12:30.6.1", "clm104c12:30.6.7"]}
+{"question": "Does Medicare pay for consultation codes?", "relevant": ["clm104c12:30.6.10"]}
+{"question": "What are the rules for billing E/M services incident to a physician?", "relevant": ["clm104c12:30.6.4"]}
+{"question": "How should a distant site practitioner submit telehealth claims?", "relevant": ["clm104c12:190.6"]}
+{"question": "Which place of service code should be used on the claim form?", "relevant": ["clm104c26:10.5"]}
+{"question": "What provider information goes in items 14 through 33 of the CMS-1500?", "relevant": ["clm104c26:10.4"]}
+{"question": "What patient and insured information is required on the CMS-1500 form?", "relevant": ["clm104c26:10.2", "clm104c26:10.3"]}
+{"question": "How are units of service reported on a claim line?", "relevant": ["clm104c26:10.9", "clm104c05:20.2"]}
+{"question": "What are the signature requirements for medical records reviewed by Medicare?", "relevant": ["pim83c03:3.3.2.4"]}
+{"question": "What criteria make a service reasonable and necessary during medical review?", "relevant": ["pim83c03:3.6.2.2"]}
+{"question": "What is the difference between prepayment and postpayment review?", "relevant": ["pim83c03:3.2"]}
+{"question": "When can a reviewer request additional documentation from a provider?", "relevant": ["pim83c03:3.2.3"]}
+{"question": "How do I bill outpatient services when an advance beneficiary notice was given?", "relevant": ["clm104c01:60.4"]}
+{"question": "What is the timely filing limit for the Commercial HMO?", "relevant": ["payer_policies:3", "payer_policies:5"]}
+{"question": "Why are physical therapy claims for Commercial HMO members being denied since October 2025?", "relevant": ["payer_policies:4"]}
+{"question": "Does State Medicaid require prior authorization for a knee MRI?", "relevant": ["payer_policies:1"]}
+{"question": "Do HMO members need a referral to see a cardiologist?", "relevant": ["payer_policies:3"]}
+{"question": "Will the PPO pay for an out-of-network provider?", "relevant": ["payer_policies:2"]}
+{"question": "Give me a checklist to prevent claim denials before submission.", "relevant": ["payer_policies:5"]}
+{"question": "Denial CO-11, diagnosis inconsistent with the procedure: how do I fix it?", "relevant": ["denial_codes:CO-11"]}
+{"question": "The patient's coverage had ended before the visit. Which denial code applies?", "relevant": ["denial_codes:CO-27"]}
+{"question": "What does denial code CO-242 mean?", "relevant": ["denial_codes:CO-242"]}
+{"question": "Is interest paid on clean claims that are not paid on time?", "relevant": ["clm104c01:80.2.2"]}

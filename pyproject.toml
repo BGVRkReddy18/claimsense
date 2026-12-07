@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claims-intel"
+version = "0.1.0"
+description = "Healthcare claims denial prediction, explainability and domain RAG"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "duckdb>=1.0",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.6",
+    "shap>=0.45",
+    "matplotlib>=3.8",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+serve = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "httpx>=0.27", "pydantic>=2.7"]
+rag = ["pypdf>=5", "sentence-transformers>=3", "faiss-cpu>=1.8", "rank-bm25>=0.2.2"]
+llm = ["transformers>=4.56", "peft>=0.13", "accelerate>=1.0"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+claims_intel = ["sql/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

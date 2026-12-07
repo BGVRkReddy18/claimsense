@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* Design tokens. Chart colors come from the validated data-viz palette;
+   dark values are their own selected steps, not an automatic inversion. */
+:root {
+  color-scheme: light;
+  --plane: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --border: rgba(11, 11, 11, 0.09);
+  --ink: #191919;
+  --ink-2: #5f6368;
+  --ink-3: #8a8f98;
+  --accent: #1b64be;
+  --accent-soft: #e8f1fd;
+  --accent-ink: #ffffff;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --good-soft: #e7f7ea;
+  --warning: #fbb315;
+  --warning-ink: #8a5a00;
+  --warning-soft: #fef6e1;
+  --critical: #dc3c3d;
+  --critical-ink: #b42324;
+  --critical-soft: #fdecec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --plane: #0b0b0b;
+    --surface: #161617;
+    --surface-2: #1f1f21;
+    --border: rgba(255, 255, 255, 0.09);
+    --ink: #efefef;
+    --ink-2: #a3a3a3;
+    --ink-3: #7c7c7c;
+    --accent: #338ced;
+    --accent-soft: #14243a;
+    --accent-ink: #ffffff;
+    --grid: #303030;
+    --axis: #474747;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --good: #0aac23;
+    --good-ink: #53c556;
+    --good-soft: #10261a;
+    --warning: #fbb315;
+    --warning-ink: #fbc54f;
+    --warning-soft: #2e240c;
+    --critical: #dc3c3d;
+    --critical-ink: #f07a7b;
+    --critical-soft: #331416;
+  }
+}
+
+@theme inline {
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-good-soft: var(--good-soft);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-ink: var(--critical-ink);
+  --color-critical-soft: var(--critical-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--plane);
+  color: var(--ink);
+  font-feature-settings: "cv11", "ss01";
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts focus outline is noisy on click; keep keyboard focus visible elsewhere. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.typing span {
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
