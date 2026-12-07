@@ -2,6 +2,9 @@
 
 **Predict which insurance claims will be denied before they are submitted, explain why, and answer billing questions with cited sources.**
 
+**Live demo:** [claimsense-red.vercel.app](https://claimsense-red.vercel.app) · **API docs:** [claimsense-se5z.onrender.com/docs](https://claimsense-se5z.onrender.com/docs)
+<sub>The API runs on a free instance that sleeps when idle: the first request can take about a minute.</sub>
+
 An end-to-end ML + GenAI system: SQL feature pipeline → gradient-boosted denial model with SHAP explanations → FastAPI service → hybrid RAG assistant over real CMS Medicare manuals → Next.js dashboard. Includes an optional LoRA fine-tuning pipeline for an open-source LLM.
 
 ![Overview dashboard](docs/screenshots/overview.png)
